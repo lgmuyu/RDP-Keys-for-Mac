@@ -21,7 +21,9 @@
 ## 键位对照表
 
 Mac：ctrl    option    command
+
       ｜       ｜        ｜
+      
 Win：ctrl     win       alt
 
 
