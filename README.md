@@ -1,30 +1,34 @@
-# RDP Keys
+# [WinAppKeys]
+> **Remote Windows Key Control for Mac**  
+> 一款专为 macOS **Windows App** 打造的轻量级键盘独占与键位适配工具。
 
-RDP Keys 是一个 macOS 菜单栏应用，在微软 Windows App 位于前台时交换 Command 与 Option。通过已有的 Windows 远程桌面服务连接即可，所有配置都在 Mac 上完成。
+在 macOS 上使用微软官方 **Windows App**（原 Microsoft Remote Desktop）全屏远程控制 Windows 时，常遇到两个核心痛点：
 
-| Mac 物理按键 | 投递给 Windows App | 左侧按键的预期远端行为 |
-| --- | --- | --- |
-| Command | Option | Alt，按住 Command 连按 Tab 可切换远端窗口 |
-| Option | Command | Win，例如 Option+E 打开文件资源管理器 |
-| Control | Control | Ctrl，例如 Control+C/V 复制和粘贴 |
+1. **Mac 本地热键抢占**：按下 `Command + Tab`、`Command + Space` 或 `Control + 方向键` 时，会直接唤起 macOS 本机的应用切换器、Spotlight 聚焦搜索或切换桌面空间，无法送达远端 Windows。
+2. **修饰键习惯错位**：Windows App 默认将 `Command` 映射为 `Win` 键、`Option` 映射为 `Alt` 键，导致日常习惯用大拇指按 `Command + Tab` 切窗口或 `Command + Space` 呼出命令面板时十分别扭。
 
-应用同时处理左右键码和修饰键标志。实际收到的快捷键取决于 Windows App、macOS 和远端应用。
+本工具基于 macOS 原生 `CGEventTap` 与进程定向投递（`postToPid`）机制构建，无需安装庞大的第三方改键驱动，**仅在 Windows App 处于前台激活状态时接管键盘事件**，切回 Mac 其他应用后自动静默放行。
 
-## 安装与使用
+---
 
-1. 从 [GitHub Releases](https://github.com/lgmuyu/RDP-Keys/releases) 下载 `RDP-Keys-macOS-arm64.zip`。需要 Apple 芯片 Mac 和 macOS 15 或更高版本。
-2. 解压，将 `RDP Keys.app` 移入「应用程序」并打开。若之前在终端运行过 `rdp_grab`，先在该终端按 Control+C 停止旧进程。
-3. 点击或右键点击菜单栏图标，选择「授权辅助功能…」，在系统设置里允许 RDP Keys。
-4. 在菜单中切换「启用键盘映射」，或选择「退出 RDP Keys」。应用会记住上次的开关状态。
+## 核心特性
 
-物理快捷键 Control+Option+W 可切回 Finder。暂停、退出或 Windows App 失去前台焦点时，应用会向原进程投递已按下的修饰键释放事件。捕获按前台应用判断，因此 Windows App 的连接中心也在作用范围内。
+* **全局热键拦截，不唤起 Mac 本地功能**：在键盘事件进入 macOS 窗口服务器系统热键分发器前直接截获，并点对点投递给 `Windows App` 进程，有效避免全屏远控时误触本机 Spotlight、调度中心或切换桌面。
+* **符合直觉的修饰键交换**：同步重写设备无关修饰位与左右键底层标志位，支持按住 `Command` 连按 `Tab` 进行 Windows 多窗口连续切换，减少复合映射导致的丢键问题。
+* **安全逃逸与防卡键保护**：内置逃逸热键，切回 Mac 时自动向远端发送修饰键抬起信号，避免 `Ctrl` 或 `Alt` 在 Windows 端卡死。
+* **原生轻量，零配置负担**：纯 Swift 编写，无外部依赖；仅针对 `com.microsoft.rdc.macos` 生效，不影响本地其他软件的正常快捷键。
 
-## 从源码构建
+## 键位对照表
 
-在安装了 Xcode Command Line Tools 的 Mac 上运行：
+Mac：ctrl    option    command
+      ｜       ｜        ｜
+Win：ctrl     win       alt
 
-```sh
-./build.sh
-```
 
-应用和 ZIP 将生成在 `build/`。脚本使用本机临时签名（ad hoc）。发布包未经 Apple 公证。
+## 使用指南
+### 1. 设置 Windows App 键盘模式
+打开 **Windows App → Settings（设置）→ General（通用）**，建议将 **Keyboard mode** 设为 **`Scancode`**，以获得最佳的底层扫描码透传体验。
+
+### 2. 授予辅助功能权限
+启动本应用后，前往 macOS **系统设置 → 隐私与安全性 → 辅助功能**，将本应用添加进列表并开启开关。
+
