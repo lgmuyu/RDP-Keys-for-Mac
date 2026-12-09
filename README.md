@@ -17,15 +17,18 @@
 * **符合直觉的修饰键交换**：同步重写设备无关修饰位与左右键底层标志位，支持按住 `Command` 连按 `Tab` 进行 Windows 多窗口连续切换，减少复合映射导致的丢键问题。
 * **安全逃逸与防卡键保护**：内置逃逸热键，切回 Mac 时自动向远端发送修饰键抬起信号，避免 `Ctrl` 或 `Alt` 在 Windows 端卡死。
 * **原生轻量，零配置负担**：纯 Swift 编写，无外部依赖；仅针对 `com.microsoft.rdc.macos` 生效，不影响本地其他软件的正常快捷键。
+---
 
 ## 键位对照表
 
-Mac：ctrl    option    command
+| Mac 物理按键 | Windows 实际响应 | 典型使用场景 |
+| :--- | :--- | :--- |
+| `Control` | `Ctrl` | `Control + C / V` 复制粘贴、`Control + Tab` 切换应用内标签页 |
+| `Option` | `Win` | `Option + E` 打开资源管理器、`Option + D` 显示桌面、`Option + L` 锁屏 |
+| `Command` | `Alt` | `Command + Tab` 多窗口连续切换、`Command + Space` 唤出命令面板 |
+| `Control + Option + W` | **逃逸切回 Mac** | 释放远端修饰键并立即切回 Mac Finder（防止全屏被困） |
 
-      ｜       ｜        ｜
-      
-Win：ctrl     win       alt
-
+---
 
 ## 使用指南
 ### 1. 设置 Windows App 键盘模式
