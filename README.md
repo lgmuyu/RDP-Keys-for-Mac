@@ -1,4 +1,5 @@
-# WinAppKeys
+# RDP-Keys-for-Mac
+
 > **Remote Windows Key Control for Mac**  
 > 一款专为 macOS **Windows App** 打造的轻量级键盘独占与键位适配工具。
 
